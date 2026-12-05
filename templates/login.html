@@ -1,1 +1,19 @@
+{% extends "base.html" %}
 
+{% block title %}Entrar — EcoQuest{% endblock %}
+
+{% block content %}
+<section class="auth-card card">
+    <h1>Entrar no EcoQuest</h1>
+    <form action="{{ url_for('login') }}" method="POST" class="form-stack">
+        <label for="username">Nome de utilizador</label>
+        <input type="text" id="username" name="username" required autocomplete="username">
+
+        <label for="password">Palavra-passe</label>
+        <input type="password" id="password" name="password" required autocomplete="current-password">
+
+        <button type="submit" class="btn btn-primary">Entrar</button>
+    </form>
+    <p class="auth-footer">Ainda não tens conta? <a href="{{ url_for('register') }}">Regista-te aqui</a>.</p>
+</section>
+{% endblock %}
