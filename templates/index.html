@@ -1,23 +1,95 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>EcoQuest - Missões Sustentáveis</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-</head>
-<body>
-    <header>
-        <h1>🌍 EcoQuest</h1>
-        <p>Complete missões diárias e ajude a combater as mudanças climáticas!</p>
-    </header>
-    <main>
+{% extends "base.html" %}
+
+{% block title %}EcoQuest — Missões Sustentáveis{% endblock %}
+
+{% block content %}
+<section class="hero card">
+    <h1>Transforma pequenos hábitos em impacto climático real</h1>
+    <p>Completa missões diárias, sobe de nível e ajuda a meta coletiva da comunidade.</p>
+
+    <div class="collective-box">
+        <div class="collective-header">
+            <strong>Meta Coletiva: {{ collective.total_points }} / {{ collective.goal_points }} pts</strong>
+            <span>{{ collective.progress_percent }}%</span>
+        </div>
+        <div class="progress-track">
+            <div class="progress-fill" style="width: {{ collective.progress_percent }}%;"></div>
+        </div>
+        <div class="stats-row">
+            <span>🌱 {{ collective.total_co2 }} kg de CO₂ evitados</span>
+            <span>💧 {{ collective.total_water }} L de água poupados</span>
+        </div>
+    </div>
+</section>
+
+<div class="grid-layout">
+    <section class="card">
         <h2>Missões de Hoje</h2>
-        <ul>
-            <li>💧 Fechar a torneira ao escovar os dentes (+10 pts)</li>
-            <li>🛍️ Usar sacola retornável no mercado (+15 pts)</li>
-            <li>💡 Apagar as luzes ao sair do quarto (+10 pts)</li>
-        </ul>
-    </main>
-</body>
-</html>
+        {% if not current_user %}
+            <p class="muted">Faz <a href="{{ url_for('login') }}">login</a> ou <a href="{{ url_for('register') }}">cria uma conta</a> para concluir missões e acumular pontos.</p>
+        {% endif %}
+
+        <div class="mission-list">
+            {% for mission in missions %}
+                {% set done_today = mission.id in completed_today_ids %}
+                <div class="mission-card {% if done_today %}mission-done{% endif %}">
+                    <div class="mission-info">
+                        <h3>{{ mission.title }}</h3>
+                        <p>{{ mission.description }}</p>
+                        <div class="mission-rewards">
+                            <span>+{{ mission.points_reward }} pts</span>
+                            {% if mission.co2_kg > 0 %}
+                                <span>· {{ mission.co2_kg }} kg CO₂</span>
+                            {% endif %}
+                            {% if mission.water_liters > 0 %}
+                                <span>· {{ mission.water_liters }} L água</span>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="mission-action">
+                        {% if done_today %}
+                            <span class="badge-done">✔ Concluída hoje</span>
+                        {% elif current_user %}
+                            <form action="{{ url_for('complete_mission', mission_id=mission.id) }}" method="POST">
+                                <button type="submit" class="btn btn-primary">Concluir</button>
+                            </form>
+                        {% else %}
+                            <a href="{{ url_for('login') }}" class="btn btn-outline">Entrar</a>
+                        {% endif %}
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </section>
+
+    <aside class="sidebar">
+        {% if current_user %}
+            <section class="card">
+                <h2>O Teu Progresso</h2>
+                <p><strong>Utilizador:</strong> {{ current_user.username }}</p>
+                <p><strong>Nível:</strong> {{ current_user.level }}</p>
+                <p><strong>Pontos:</strong> {{ current_user.points }}</p>
+                <p><strong>CO₂ evitado:</strong> {{ current_user.co2_saved_kg }} kg</p>
+                <p><strong>Água poupada:</strong> {{ current_user.water_saved_liters }} L</p>
+            </section>
+        {% endif %}
+
+        <section class="card">
+            <h2>Top Jogadores</h2>
+            {% if ranking %}
+                <ol class="ranking-list">
+                    {% for player in ranking %}
+                        <li>
+                            <span><strong>{{ player.username }}</strong> (Nv. {{ player.level }})</span>
+                            <span>{{ player.points }} pts</span>
+                        </li>
+                    {% endfor %}
+                </ol>
+            {% else %}
+                <p class="muted">Ainda não há jogadores no ranking.</p>
+            {% endif %}
+        </section>
+    </aside>
+</div>
+{% endblock %}
