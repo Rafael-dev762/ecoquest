@@ -1,19 +1,249 @@
+* {
+    box-sizing: border-box;
+}
+
 body {
+    margin: 0;
     font-family: Arial, sans-serif;
-    background-color: #e8f5e9;
-    color: #1b5e20;
-    text-align: center;
-    padding: 40px;
+    background-color: #f1f8f4;
+    color: #163020;
+    line-height: 1.5;
 }
-ul {
-    list-style: none;
-    padding: 0;
+
+a {
+    color: #1b6b3a;
 }
-li {
-    background: white;
-    margin: 10px auto;
-    padding: 15px;
-    max-width: 400px;
+
+.container {
+    max-width: 1020px;
+    margin: 0 auto;
+    padding: 0 16px;
+}
+
+.topbar {
+    background-color: #144527;
+    color: #ffffff;
+    padding: 14px 0;
+}
+
+.topbar-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.brand {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 1.3rem;
+    font-weight: bold;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.nav-links a {
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.user-badge {
+    background-color: rgba(255, 255, 255, 0.14);
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 0.9rem;
+}
+
+.main-content {
+    padding-top: 24px;
+    padding-bottom: 48px;
+}
+
+.card {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(20, 69, 39, 0.08);
+    margin-bottom: 20px;
+}
+
+.collective-box {
+    margin-top: 16px;
+    background: #e8f5ec;
+    padding: 14px;
+    border-radius: 10px;
+}
+
+.collective-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+}
+
+.progress-track {
+    width: 100%;
+    height: 14px;
+    background: #cde5d5;
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: #2e8b57;
+    transition: width 0.3s ease;
+}
+
+.stats-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-top: 10px;
+    font-size: 0.95rem;
+}
+
+.grid-layout {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 20px;
+    align-items: start;
+}
+
+@media (max-width: 780px) {
+    .grid-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+.mission-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.mission-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    border: 1px solid #dcebe2;
+    border-radius: 10px;
+    padding: 14px;
+}
+
+.mission-done {
+    background-color: #f4fbf6;
+    opacity: 0.85;
+}
+
+.mission-info h3 {
+    margin: 0 0 4px 0;
+    font-size: 1.05rem;
+}
+
+.mission-info p {
+    margin: 0 0 6px 0;
+    color: #455e4e;
+    font-size: 0.92rem;
+}
+
+.mission-rewards {
+    font-size: 0.85rem;
+    font-weight: bold;
+    color: #1b6b3a;
+}
+
+.badge-done {
+    color: #1b6b3a;
+    font-weight: bold;
+    font-size: 0.9rem;
+    white-space: nowrap;
+}
+
+.ranking-list {
+    padding-left: 20px;
+    margin: 0;
+}
+
+.ranking-list li {
+    display: flex;
+    justify-content: space-between;
+    padding: 6px 0;
+    border-bottom: 1px solid #eef5f0;
+}
+
+.btn {
+    display: inline-block;
+    padding: 8px 14px;
     border-radius: 8px;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    text-decoration: none;
+    font-size: 0.92rem;
+}
+
+.btn-primary {
+    background-color: #237a45;
+    color: #ffffff;
+}
+
+.btn-primary:hover {
+    background-color: #1b6136;
+}
+
+.btn-outline {
+    background-color: transparent;
+    color: #1b6b3a;
+    border: 1px solid #1b6b3a;
+}
+
+.topbar .btn-outline {
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.6);
+}
+
+.flash-list {
+    margin-bottom: 16px;
+}
+
+.flash-item {
+    background-color: #d9f2e2;
+    border-left: 4px solid #1b6b3a;
+    padding: 12px 14px;
+    border-radius: 8px;
+    margin-bottom: 8px;
+}
+
+.auth-card {
+    max-width: 420px;
+    margin: 24px auto;
+}
+
+.form-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.form-stack input {
+    padding: 10px;
+    border: 1px solid #b9d2c2;
+    border-radius: 8px;
+    font-size: 1rem;
+}
+
+.auth-footer {
+    margin-top: 16px;
+    font-size: 0.92rem;
+}
+
+.muted {
+    color: #566d5e;
 }
