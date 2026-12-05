@@ -1,1 +1,19 @@
+{% extends "base.html" %}
 
+{% block title %}Criar Conta — EcoQuest{% endblock %}
+
+{% block content %}
+<section class="auth-card card">
+    <h1>Criar Conta no EcoQuest</h1>
+    <form action="{{ url_for('register') }}" method="POST" class="form-stack">
+        <label for="username">Nome de utilizador (mín. 3 caracteres)</label>
+        <input type="text" id="username" name="username" minlength="3" required autocomplete="username">
+
+        <label for="password">Palavra-passe (mín. 4 caracteres)</label>
+        <input type="password" id="password" name="password" minlength="4" required autocomplete="new-password">
+
+        <button type="submit" class="btn btn-primary">Criar conta</button>
+    </form>
+    <p class="auth-footer">Já tens conta? <a href="{{ url_for('login') }}">Faz login</a>.</p>
+</section>
+{% endblock %}
