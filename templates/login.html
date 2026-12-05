@@ -5,7 +5,7 @@
 {% block content %}
 <section class="auth-card card">
     <h1>Entrar no EcoQuest</h1>
-    <form action="{{ url_for('login') }}" method="POST" class="form-stack" onsubmit="this.querySelector('button').disabled = true; this.querySelector('button').innerText = 'Criando conta...';">
+    <form action="{{ url_for('login') }}" method="POST" class="form-stack" onsubmit="this.querySelector('button').disabled = true; this.querySelector('button').innerText = 'Fazendo login na conta...';">
         <label for="username">Nome de utilizador</label>
         <input type="text" id="username" name="username" required autocomplete="username">
 
