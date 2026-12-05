@@ -1,1 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}EcoQuest{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header class="topbar">
+        <div class="container topbar-content">
+            <a href="{{ url_for('index') }}" class="brand">🌍 EcoQuest</a>
 
+            <nav class="nav-links">
+                <a href="{{ url_for('index') }}">Missões</a>
+                {% if current_user %}
+                    <span class="user-badge">
+                        {{ current_user.username }} · Nível {{ current_user.level }} · {{ current_user.points }} pts
+                    </span>
+                    <a href="{{ url_for('logout') }}" class="btn btn-outline">Sair</a>
+                {% else %}
+                    <a href="{{ url_for('login') }}" class="btn btn-outline">Entrar</a>
+                    <a href="{{ url_for('register') }}" class="btn btn-primary">Criar conta</a>
+                {% endif %}
+            </nav>
+        </div>
+    </header>
+
+    <main class="container main-content">
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                <div class="flash-list">
+                    {% for message in messages %}
+                        <div class="flash-item">{{ message }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>
