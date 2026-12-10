@@ -4,15 +4,15 @@
 
 {% block content %}
 <section class="hero card">
-    <h1>Transforma pequenos hábitos em impacto climático real</h1>
-    <p>Completa missões diárias, sobe de nível e ajuda a meta coletiva da comunidade.</p>
+    <h1>Transforme pequenos hábitos em impacto climático real</h1>
+    <p>Complete missões diárias, suba de nível e ajude a meta coletiva da comunidade.</p>
 
     <div class="collective-box">
         <div class="collective-header">
             <strong>Meta Coletiva: {{ collective.total_points }} / {{ collective.goal_points }} pts</strong>
             <span>{{ collective.progress_percent }}%</span>
         </div>
-        <div class="progress-track">
+        <div class="progress-track" role="progressbar" aria-valuenow="{{ collective.progress_percent }}" aria-valuemin="0" aria-valuemax="100">
             <div class="progress-fill" style="width: {{ collective.progress_percent }}%;"></div>
         </div>
         <div class="stats-row">
@@ -26,7 +26,9 @@
     <section class="card">
         <h2>Missões de Hoje</h2>
         {% if not current_user %}
-            <p class="muted">Faz <a href="{{ url_for('login') }}">login</a> ou <a href="{{ url_for('register') }}">cria uma conta</a> para concluir missões e acumular pontos.</p>
+            <p class="muted">
+                Faça <a href="{{ url_for('login') }}">login</a> ou <a href="{{ url_for('register') }}">crie uma conta</a> para concluir missões e acumular pontos.
+            </p>
         {% endif %}
 
         <div class="mission-list">
@@ -55,7 +57,7 @@
                                 <button type="submit" class="btn btn-primary">Concluir</button>
                             </form>
                         {% else %}
-                            <a href="{{ url_for('login') }}" class="btn btn-outline">Entrar</a>
+                            <a href="{{ url_for('login') }}" class="btn btn-primary">Entrar</a>
                         {% endif %}
                     </div>
                 </div>
@@ -66,8 +68,8 @@
     <aside class="sidebar">
         {% if current_user %}
             <section class="card">
-                <h2>O Teu Progresso</h2>
-                <p><strong>Utilizador:</strong> {{ current_user.username }}</p>
+                <h2>Seu Progresso</h2>
+                <p><strong>Usuário:</strong> {{ current_user.username }}</p>
                 <p><strong>Nível:</strong> {{ current_user.level }}</p>
                 <p><strong>Pontos:</strong> {{ current_user.points }}</p>
                 <p><strong>CO₂ evitado:</strong> {{ current_user.co2_saved_kg }} kg</p>
@@ -81,8 +83,20 @@
                 <ol class="ranking-list">
                     {% for player in ranking %}
                         <li>
-                            <span><strong>{{ player.username }}</strong> (Nv. {{ player.level }})</span>
-                            <span>{{ player.points }} pts</span>
+                            <span>
+                                {% if loop.index == 1 %}
+                                    🥇
+                                {% elif loop.index == 2 %}
+                                    🥈
+                                {% elif loop.index == 3 %}
+                                    🥉
+                                {% else %}
+                                    #{{ loop.index }}
+                                {% endif %}
+                                <strong>{{ player.username }}</strong>
+                                <span class="player-level">(Nv. {{ player.level }})</span>
+                            </span>
+                            <strong class="player-points">{{ player.points }} pts</strong>
                         </li>
                     {% endfor %}
                 </ol>
