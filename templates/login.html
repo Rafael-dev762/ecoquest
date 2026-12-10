@@ -5,15 +5,20 @@
 {% block content %}
 <section class="auth-card card">
     <h1>Entrar no EcoQuest</h1>
-    <form action="{{ url_for('login') }}" method="POST" class="form-stack" onsubmit="this.querySelector('button').disabled = true; this.querySelector('button').innerText = 'Fazendo login na conta...';">
-        <label for="username">Nome de utilizador</label>
+    <form
+        action="{{ url_for('login') }}"
+        method="POST"
+        class="form-stack"
+        onsubmit="const btn = this.querySelector('button'); btn.disabled = true; btn.innerText = 'Entrando...';"
+    >
+        <label for="username">Nome de usuário</label>
         <input type="text" id="username" name="username" required autocomplete="username">
 
-        <label for="password">Palavra-passe</label>
+        <label for="password">Senha</label>
         <input type="password" id="password" name="password" required autocomplete="current-password">
 
         <button type="submit" class="btn btn-primary">Entrar</button>
     </form>
-    <p class="auth-footer">Ainda não tens conta? <a href="{{ url_for('register') }}">Regista-te aqui</a>.</p>
+    <p class="auth-footer">Ainda não tem conta? <a href="{{ url_for('register') }}">Cadastre-se aqui</a>.</p>
 </section>
 {% endblock %}
