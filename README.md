@@ -25,7 +25,7 @@ O **EcoQuest** transforma ações sustentáveis do cotidiano em missões diária
 
 ## 📸 Demonstrando Como o Projeto Funciona
 
-> 💡 `![Tela principal do EcoQuest](screenshots/painel.png)`
+> 💡 ![Tela principal do EcoQuest](screenshots/painel.png)
 
 Fluxo básico de uso:
 1. O usuário cria uma conta ou faz login.
