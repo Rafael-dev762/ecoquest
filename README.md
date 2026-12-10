@@ -25,8 +25,7 @@ O **EcoQuest** transforma ações sustentáveis do cotidiano em missões diária
 
 ## 📸 Demonstrando Como o Projeto Funciona
 
-> 💡 *Dica:* Tire capturas de tela (ou grave um GIF curto) do painel principal com a barra de meta coletiva, da lista de missões e do ranking de jogadores e adicione aqui, por exemplo:
-> `![Tela principal do EcoQuest](screenshots/painel.png)`
+> 💡 `![Tela principal do EcoQuest](screenshots/painel.png)`
 
 Fluxo básico de uso:
 1. O usuário cria uma conta ou faz login.
