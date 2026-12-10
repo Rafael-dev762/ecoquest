@@ -1,3 +1,5 @@
+![Logo do EcoQuest](static/logo.png)
+
 # 🌍 EcoQuest
 
 Plataforma web gamificada desenvolvida em Python com Flask para incentivar hábitos sustentáveis diários e acompanhar o impacto climático coletivo.
