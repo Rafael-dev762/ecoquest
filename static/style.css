@@ -11,7 +11,7 @@ body {
 }
 
 a {
-    color: #1b6b3a;
+    color: #144527;
 }
 
 .container {
@@ -45,11 +45,10 @@ a {
     display: flex;
     align-items: center;
     flex-wrap: wrap;
-    gap: 12px;
+    gap: 10px;
 }
 
 .nav-links a {
-    color: #ffffff;
     text-decoration: none;
 }
 
@@ -71,6 +70,11 @@ a {
     padding: 20px;
     box-shadow: 0 2px 8px rgba(20, 69, 39, 0.08);
     margin-bottom: 20px;
+}
+
+.hero h1 {
+    margin-top: 0;
+    margin-bottom: 8px;
 }
 
 .collective-box {
@@ -96,8 +100,8 @@ a {
 
 .progress-fill {
     height: 100%;
-    background: #2e8b57;
-    transition: width 0.3s ease;
+    background: #144527;
+    transition: width 0.4s ease;
 }
 
 .stats-row {
@@ -113,12 +117,6 @@ a {
     grid-template-columns: 2fr 1fr;
     gap: 20px;
     align-items: start;
-}
-
-@media (max-width: 780px) {
-    .grid-layout {
-        grid-template-columns: 1fr;
-    }
 }
 
 .mission-list {
@@ -139,7 +137,8 @@ a {
 
 .mission-done {
     background-color: #f4fbf6;
-    opacity: 0.85;
+    border-color: #b8dac4;
+    opacity: 0.88;
 }
 
 .mission-info h3 {
@@ -156,26 +155,43 @@ a {
 .mission-rewards {
     font-size: 0.85rem;
     font-weight: bold;
-    color: #1b6b3a;
+    color: #144527;
 }
 
 .badge-done {
-    color: #1b6b3a;
+    color: #144527;
     font-weight: bold;
     font-size: 0.9rem;
     white-space: nowrap;
 }
 
 .ranking-list {
-    padding-left: 20px;
+    list-style: none;
+    padding: 0;
     margin: 0;
 }
 
 .ranking-list li {
     display: flex;
     justify-content: space-between;
-    padding: 6px 0;
+    align-items: center;
+    padding: 8px 4px;
     border-bottom: 1px solid #eef5f0;
+    gap: 10px;
+}
+
+.ranking-list li:last-child {
+    border-bottom: none;
+}
+
+.player-level {
+    color: #455e4e;
+    font-size: 0.88rem;
+}
+
+.player-points {
+    color: #144527;
+    white-space: nowrap;
 }
 
 .btn {
@@ -187,26 +203,35 @@ a {
     font-weight: bold;
     text-decoration: none;
     font-size: 0.92rem;
+    text-align: center;
 }
 
 .btn-primary {
-    background-color: #237a45;
+    background-color: #144527;
     color: #ffffff;
 }
 
 .btn-primary:hover {
-    background-color: #1b6136;
+    background-color: #1e6338;
+}
+
+.btn-light {
+    background-color: #ffffff;
+    color: #144527;
+}
+
+.btn-light:hover {
+    background-color: #e8f5ec;
 }
 
 .btn-outline {
     background-color: transparent;
-    color: #1b6b3a;
-    border: 1px solid #1b6b3a;
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.65);
 }
 
-.topbar .btn-outline {
-    color: #ffffff;
-    border-color: rgba(255, 255, 255, 0.6);
+.btn-outline:hover {
+    background-color: rgba(255, 255, 255, 0.12);
 }
 
 .flash-list {
@@ -215,7 +240,7 @@ a {
 
 .flash-item {
     background-color: #d9f2e2;
-    border-left: 4px solid #1b6b3a;
+    border-left: 4px solid #144527;
     padding: 12px 14px;
     border-radius: 8px;
     margin-bottom: 8px;
@@ -246,4 +271,23 @@ a {
 
 .muted {
     color: #566d5e;
+}
+
+@media (max-width: 780px) {
+    .grid-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .mission-card {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .mission-action {
+        width: 100%;
+    }
+
+    .mission-action .btn {
+        width: 100%;
+    }
 }
