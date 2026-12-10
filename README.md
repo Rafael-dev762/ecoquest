@@ -1,4 +1,4 @@
-![Logo do EcoQuest](static/logo.png)
+![Logo do EcoQuest](screenshots/logo.png)
 
 # 🌍 EcoQuest
 
